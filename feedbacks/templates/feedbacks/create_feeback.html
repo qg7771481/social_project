@@ -1,0 +1,67 @@
+{% load static %} <!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Залиште відгук</h2>
+
+        <form method="POST" action="">
+            {% csrf_token %}
+
+            <div class="form-field">
+                {{ form.name.label_tag }}
+                {{ form.name }} {% if form.name.errors %}
+                    <div class="field-errors">
+                        {{ form.name.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-field">
+                {{ form.email.label_tag }}
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <div class="field-errors">
+                        {{ form.email.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="form-field">
+                {{ form.message.label_tag }}
+                {{ form.message }}
+                {% if form.message.errors %}
+                    <div class="field-errors">
+                        {{ form.message.errors }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="submit-btn">Відправити</button>
+        </form>
+    </div>
+
+    <hr>
+
+    <div class="feedback-list-container">
+        <h2>Всі відгуки</h2>
+        <ul class="feedback-list">
+            {% for feedback in feedbacks_list %}
+                <li class="feedback-item">
+                    <strong>{{ feedback.name }}</strong> (<span>{{ feedback.email }}</span>)
+                    <p>{{ feedback.message|linebreaksbr }}</p>
+                </li>
+            {% empty %}
+                <li>Відгуків ще немає.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</body>
+</html>
